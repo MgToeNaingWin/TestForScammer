@@ -105,8 +105,8 @@ export function HistoryPage({ history, onClear, onGoScan }: HistoryPageProps) {
         <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-safe" />
         <p>
           <span className="font-semibold text-navy">Your privacy:</span> your history stays in this
-          browser only. We never save full messages. We only keep a short preview, and we hide long
-          numbers like OTP codes.
+          browser only. We never save full messages or email bodies. We only keep a short preview,
+          and we hide long numbers like OTP codes.
         </p>
       </div>
     </div>

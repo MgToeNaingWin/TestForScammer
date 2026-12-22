@@ -7,7 +7,7 @@ export function Logo() {
         <ShieldCheck className="h-5 w-5" strokeWidth={2.4} />
       </span>
       <span className="text-[17px] font-bold tracking-tight text-navy">
-        Myanmar <span className="text-brand">ScamShield</span> AI
+        Myanmar <span className="text-brand">ScamGuard</span> AI
       </span>
     </span>
   );

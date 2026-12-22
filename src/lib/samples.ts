@@ -9,6 +9,15 @@ export interface MessageSample {
   text: string;
 }
 
+export interface EmailSample {
+  id: string;
+  label: string;
+  language: 'EN' | 'MM';
+  sender: string;
+  subject: string;
+  body: string;
+}
+
 export interface UrlSample {
   id: string;
   label: string;
@@ -65,6 +74,33 @@ export const MESSAGE_SAMPLES: MessageSample[] = [
     label: 'Real bank OTP',
     language: 'EN',
     text: 'Your KBZ Pay OTP is 482913. Do not share it with anyone.',
+  },
+];
+
+export const EMAIL_SAMPLES: EmailSample[] = [
+  {
+    id: 'fake-bank-email',
+    label: 'Fake bank email',
+    language: 'EN',
+    sender: 'KBZ Bank <alerts@kbz-secure-verify.top>',
+    subject: 'Urgent: Your account will be suspended',
+    body: 'Dear customer,\n\nWe detected unusual activity. Verify your account immediately by clicking https://kbz-secure-verify.top/login and confirm your OTP and password. If you do not verify within 24 hours, your account will be closed.\n\nKBZ Security Team',
+  },
+  {
+    id: 'normal-email',
+    label: 'Normal email',
+    language: 'EN',
+    sender: 'Thiri Aung <thiri.aung@example.com>',
+    subject: 'Team meeting moved to 3 PM',
+    body: 'Hi team,\n\nOur weekly meeting is moved to 3 PM in the same room. Please bring your notes.\n\nThanks,\nThiri',
+  },
+  {
+    id: 'burmese-email',
+    label: 'Email scam (Burmese)',
+    language: 'MM',
+    sender: 'KBZ Bank <alerts@kbz-secure-verify.top>',
+    subject: 'အရေးပေါ် - အကောင့်ကို ပိတ်သိမ်းမည်',
+    body: 'ချက်ချင်း အတည်ပြုပါ။ သင့် OTP ကုဒ်နှင့် စကားဝှက်ကို ပို့ပေးပါ။ https://kbz-secure-verify.top/login ကို နှိပ်ပါ။',
   },
 ];
 

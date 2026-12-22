@@ -7,15 +7,22 @@ import {
   Users,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+import { ScamGuardAvatar } from '../components/ScamGuard';
 import { cardClass } from '../components/ui';
 
 const MODULES: { title: string; subtitle: string; Icon: LucideIcon; tint: string; checks: string[] }[] = [
   {
     title: 'Message',
-    subtitle: 'SMS and chat messages',
+    subtitle: 'SMS and email messages',
     Icon: MessageSquareText,
     tint: 'border-blue-100 bg-blue-50 text-blue-600',
-    checks: ['Asks for your OTP or password', 'Fake jobs and investments', 'Prize and hurry tricks', 'Burmese scam words'],
+    checks: [
+      'Asks for your OTP or password',
+      'Fake jobs and investments',
+      'Prize and hurry tricks',
+      'Burmese scam words',
+      'Suspicious email senders',
+    ],
   },
   {
     title: 'Link',
@@ -35,20 +42,22 @@ const MODULES: { title: string; subtitle: string; Icon: LucideIcon; tint: string
 
 const REAL_FEATURES = [
   'The checks run in your browser with simple, open rules.',
-  'We only read the link text. We never open the link.',
-  'Each result shows the warning signs we found, in simple words.',
+  'We only read the link and message text you provide. We never open links or attachments.',
+  'Each result shows the warning signs and next steps in Myanmar.',
   'History stays in this browser only, as short previews.',
 ];
 
 const PROTOTYPE_FEATURES = [
   'Reading text from images (OCR) is simulated. Example images use text written in advance. We do not read text from images you upload.',
   'Image recognition is not built yet. No AI looks at what is inside an image.',
+  'Email checks use the sender, subject, and body text you enter. They never open email links, load remote content, download attachments, or call an external service.',
   'We do not use a trained AI or machine-learning model. “AI” is part of the project name and goal.',
-  'Nothing is sent to a server. There are no accounts and no cloud storage.',
+  'Checks run on your device. The “အသံဖြင့် နားထောင်ရန်” buttons on scan results currently run a temporary 7-second visual demo only; they do not send text to a server or call any external voice service. There are no accounts.',
+  'ScamGuard’s speaking animation and 7-second timer are a demo simulation for the challenge and video-recording phase. They do not generate or play audio, and they do not call Azure, Gemini, Google Cloud, or any other external text-to-speech service. Real Gemini Text-to-Speech audio is planned to replace this simulation later; until then, every explanation remains available as text.',
 ];
 
 const STEPS = [
-  { title: 'Share what you got', detail: 'Paste a message, enter a link, or add an image.' },
+  { title: 'Share what you got', detail: 'Paste a message or email, enter a link, or add an image.' },
   { title: 'We look for scam signs', detail: 'Simple rules check for known scam patterns.' },
   { title: 'See what we found', detail: 'Each warning sign is listed in simple words.' },
   { title: 'Know what to do next', detail: 'You get clear, practical safety advice.' },
@@ -61,7 +70,7 @@ const TEAM = [
   },
   {
     title: 'Detection Rules',
-    detail: 'Writing scam patterns and checking results in English and Burmese.',
+    detail: 'Writing scam patterns and checking the Burmese result text.',
   },
   {
     title: 'Design & Frontend',
@@ -72,9 +81,9 @@ const TEAM = [
 export function AboutPage() {
   return (
     <div>
-      <h1 className="text-2xl font-bold tracking-tight text-navy sm:text-3xl">About ScamShield AI</h1>
+      <h1 className="text-2xl font-bold tracking-tight text-navy sm:text-3xl">About ScamGuard AI</h1>
       <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-slate-600 sm:text-base">
-        ScamShield AI is a free, simple tool. It helps people in Myanmar check messages, links, and
+        ScamGuard AI is a simple demo tool. It helps people in Myanmar check messages, links, and
         images before they trust them.
       </p>
 
@@ -84,7 +93,7 @@ export function AboutPage() {
           <p className="mt-2 text-[15px] leading-relaxed text-slate-600">
             Scams reach more people in Myanmar every day. They come as fake bank messages, fake
             links, and offers that look too good to be true. Many are in Burmese and pretend to be
-            from real banks and brands. We built ScamShield AI for the AI Innovation Challenge. We
+            from real banks and brands. We built ScamGuard AI for the AI Innovation Challenge. We
             want everyone to be able to stop, check, and understand the risk in seconds — no
             technical knowledge needed.
           </p>
@@ -146,6 +155,27 @@ export function AboutPage() {
           </div>
         </section>
 
+        <section className={`${cardClass} flex flex-col gap-4 p-5 sm:flex-row sm:items-start sm:p-6`}>
+          <ScamGuardAvatar className="h-16 w-16" />
+          <div className="min-w-0">
+            <h2 className="text-lg font-semibold text-navy">Meet ScamGuard</h2>
+            <p className="mt-2 text-[15px] leading-relaxed text-slate-600">
+              ScamGuard is your friendly IT helper. On every result, ScamGuard explains the warning
+              signs and next steps in Myanmar. On scan results, the “အသံဖြင့် နားထောင်ရန်” buttons
+              currently run a temporary 7-second visual demo with a speaking
+              animation and a stop control. You can try it on each of those two sections on its
+              own. No audio is generated or played, and no external voice service is called during
+              this demo. Real Burmese voice audio is planned for the video-recording phase.
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-slate-500">
+              <span lang="my">
+                မင်္ဂလာပါ။ ကျွန်တော်က ScamGuard ပါ။ သတိပေးချက်များနှင့် နောက်ထပ်လုပ်ဆောင်သင့်သည့်အချက်များကို
+                မြန်မာလို ရှင်းပြပေးပါမည်။
+              </span>
+            </p>
+          </div>
+        </section>
+
         <section className={`${cardClass} p-5 sm:p-6`}>
           <h2 className="text-lg font-semibold text-navy">How a check works</h2>
           <ol className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -164,7 +194,7 @@ export function AboutPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-navy">Team ScamShield</h2>
+          <h2 className="text-lg font-semibold text-navy">Team ScamGuard</h2>
           <p className="mt-1 text-sm text-slate-600">We built this demo for the AI Innovation Challenge.</p>
           <div className="mt-3 grid gap-3 sm:grid-cols-3">
             {TEAM.map((member) => (
@@ -180,7 +210,7 @@ export function AboutPage() {
         </section>
 
         <p className="rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-sm leading-relaxed text-slate-600">
-          ScamShield AI is a demo. It does not replace official help from your bank, the police, or
+          ScamGuard AI is a demo. It does not replace official help from your bank, the police, or
           other trusted offices. A good result does not mean something is 100% safe. If you are not
           sure, call the organisation using the official phone number or app.
         </p>

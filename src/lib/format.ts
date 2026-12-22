@@ -18,6 +18,36 @@ export function formatTimestamp(ts: number): string {
   return TIMESTAMP_FORMATTER.format(new Date(ts));
 }
 
+const MYANMAR_DIGITS = ['၀', '၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉'];
+const MYANMAR_MONTHS = [
+  'ဇန်နဝါရီ',
+  'ဖေဖော်ဝါရီ',
+  'မတ်',
+  'ဧပြီ',
+  'မေ',
+  'ဇွန်',
+  'ဇူလိုင်',
+  'ဩဂုတ်',
+  'စက်တင်ဘာ',
+  'အောက်တိုဘာ',
+  'နိုဝင်ဘာ',
+  'ဒီဇင်ဘာ',
+];
+
+function toMyanmarDigits(value: string): string {
+  return value.replace(/\d/g, (digit) => MYANMAR_DIGITS[Number(digit)] ?? digit);
+}
+
+export function formatTimestampMy(ts: number): string {
+  const date = new Date(ts);
+  const day = toMyanmarDigits(String(date.getDate()).padStart(2, '0'));
+  const month = MYANMAR_MONTHS[date.getMonth()] ?? '';
+  const year = toMyanmarDigits(String(date.getFullYear()));
+  const hours = toMyanmarDigits(String(date.getHours()).padStart(2, '0'));
+  const minutes = toMyanmarDigits(String(date.getMinutes()).padStart(2, '0'));
+  return `${day} ${month} ${year}၊ ${hours}:${minutes}`;
+}
+
 export function truncate(text: string, max: number): string {
   const single = text.replace(/\s+/g, ' ').trim();
   if (single.length <= max) return single;

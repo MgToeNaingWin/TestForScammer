@@ -1,13 +1,23 @@
 export type ScanType = 'message' | 'url' | 'image';
 
+export type MessageChannel = 'sms' | 'email';
+
 export type RiskLevel = 'high' | 'suspicious' | 'low';
 
 export interface DetectionReason {
   id: string;
   label: string;
+  labelMy?: string;
   detail: string;
+  detailMy?: string;
   weight: number;
   advice?: string;
+  adviceMy?: string;
+}
+
+export interface Recommendation {
+  en: string;
+  my: string;
 }
 
 export interface ScanMeta {
@@ -25,7 +35,7 @@ export interface ScanResult {
   riskLevel: RiskLevel;
   score: number;
   reasons: DetectionReason[];
-  recommendations: string[];
+  recommendations: Recommendation[];
   timestamp: number;
   meta?: ScanMeta;
 }
@@ -39,4 +49,4 @@ export interface HistoryEntry {
   timestamp: number;
 }
 
-export type PageId = 'home' | 'history' | 'about';
+export type PageId = 'home' | 'history' | 'knowledge' | 'about';

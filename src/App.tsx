@@ -4,6 +4,7 @@ import { useScanHistory } from './hooks/useScanHistory';
 import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
 import { HistoryPage } from './pages/HistoryPage';
+import { KnowledgePage } from './pages/KnowledgePage';
 import { AboutPage } from './pages/AboutPage';
 
 export default function App() {
@@ -40,6 +41,7 @@ export default function App() {
     <Layout current={page} onNavigate={navigate} onScanRequest={requestScan}>
       {page === 'home' && <HomePage onScan={addScan} />}
       {page === 'history' && <HistoryPage history={history} onClear={clearHistory} onGoScan={requestScan} />}
+      {page === 'knowledge' && <KnowledgePage />}
       {page === 'about' && <AboutPage />}
     </Layout>
   );

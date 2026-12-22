@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { History, House, Info, ScanSearch } from 'lucide-react';
+import { BookOpen, History, House, Info, ScanSearch } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import type { PageId } from '../types';
 import { Logo } from './Logo';
@@ -51,7 +51,7 @@ export function Layout({ current, onNavigate, onScanRequest, children }: LayoutP
           <button
             type="button"
             onClick={() => onNavigate('home')}
-            aria-label="Myanmar ScamShield AI — go to Home"
+            aria-label="Myanmar ScamGuard AI — go to Home"
             className="rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
           >
             <Logo />
@@ -77,6 +77,14 @@ export function Layout({ current, onNavigate, onScanRequest, children }: LayoutP
             </button>
             <button
               type="button"
+              onClick={() => onNavigate('knowledge')}
+              aria-current={current === 'knowledge' ? 'page' : undefined}
+              className={navLinkClass(current === 'knowledge')}
+            >
+              Knowledge
+            </button>
+            <button
+              type="button"
               onClick={() => onNavigate('about')}
               aria-current={current === 'about' ? 'page' : undefined}
               className={navLinkClass(current === 'about')}
@@ -93,7 +101,7 @@ export function Layout({ current, onNavigate, onScanRequest, children }: LayoutP
 
       <footer className="mx-auto w-full max-w-3xl px-4 pb-28 sm:px-6 md:pb-8">
         <p className="border-t border-slate-200 pt-6 text-center text-[13px] leading-relaxed text-slate-500">
-          Myanmar ScamShield AI is a demo tool. It does not replace official help from your bank, the
+          Myanmar ScamGuard AI is a demo tool. It does not replace official help from your bank, the
           police, or other trusted offices.
         </p>
       </footer>
@@ -102,7 +110,7 @@ export function Layout({ current, onNavigate, onScanRequest, children }: LayoutP
         className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur md:hidden"
         aria-label="Bottom navigation"
       >
-        <div className="mx-auto grid max-w-md grid-cols-4 px-2 pb-[env(safe-area-inset-bottom)]">
+        <div className="mx-auto grid max-w-md grid-cols-5 px-2 pb-[env(safe-area-inset-bottom)]">
           <BottomItem label="Home" Icon={House} active={current === 'home'} onClick={() => onNavigate('home')} />
           <BottomItem label="Scan" Icon={ScanSearch} active={false} onClick={onScanRequest} />
           <BottomItem
@@ -110,6 +118,12 @@ export function Layout({ current, onNavigate, onScanRequest, children }: LayoutP
             Icon={History}
             active={current === 'history'}
             onClick={() => onNavigate('history')}
+          />
+          <BottomItem
+            label="Learn"
+            Icon={BookOpen}
+            active={current === 'knowledge'}
+            onClick={() => onNavigate('knowledge')}
           />
           <BottomItem label="About" Icon={Info} active={current === 'about'} onClick={() => onNavigate('about')} />
         </div>

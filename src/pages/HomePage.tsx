@@ -16,11 +16,18 @@ import {
   Zap,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import type { ScanResult, ScanType } from '../types';
+import type { MessageChannel, ScanResult, ScanType } from '../types';
+import { analyzeEmail, parseEmailSender } from '../lib/emailRules';
 import { analyzeMessage } from '../lib/messageRules';
 import { buildUrlScan, normalizeUrl } from '../lib/urlRules';
 import { scanSampleImage, scanUploadedImage } from '../lib/imageAnalysis';
-import { IMAGE_SAMPLES, MESSAGE_SAMPLES, URL_SAMPLES, type ImageSample } from '../lib/samples';
+import {
+  EMAIL_SAMPLES,
+  IMAGE_SAMPLES,
+  MESSAGE_SAMPLES,
+  URL_SAMPLES,
+  type ImageSample,
+} from '../lib/samples';
 import { useScanRunner } from '../hooks/useScanRunner';
 import { AnalyzingPanel } from '../components/AnalyzingPanel';
 import { ScanResultCard } from '../components/ScanResultCard';
@@ -38,7 +45,7 @@ const TOOL_OPTIONS: { id: ScanType; title: string; description: string; Icon: Lu
   {
     id: 'message',
     title: 'Message',
-    description: 'Check SMS and chat messages.',
+    description: 'Check SMS and email messages.',
     Icon: MessageSquare,
   },
   {
@@ -53,6 +60,11 @@ const TOOL_OPTIONS: { id: ScanType; title: string; description: string; Icon: Lu
     description: 'Check ads and screenshots.',
     Icon: ImageIcon,
   },
+];
+
+const MESSAGE_CHANNEL_OPTIONS: { id: MessageChannel; label: string }[] = [
+  { id: 'sms', label: 'SMS' },
+  { id: 'email', label: 'Email' },
 ];
 
 const SCAN_CONFIG: Record<ScanType, { title: string; steps: string[]; duration: number }> = {
@@ -89,7 +101,11 @@ interface HomePageProps {
 
 export function HomePage({ onScan }: HomePageProps) {
   const [tool, setTool] = useState<ScanType>('message');
+  const [messageChannel, setMessageChannel] = useState<MessageChannel>('sms');
   const [messageText, setMessageText] = useState('');
+  const [emailSender, setEmailSender] = useState('');
+  const [emailSubject, setEmailSubject] = useState('');
+  const [emailBody, setEmailBody] = useState('');
   const [urlText, setUrlText] = useState('');
   const [selection, setSelection] = useState<Selection | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -135,6 +151,9 @@ export function HomePage({ onScan }: HomePageProps) {
     setResultThumbnail(null);
     setError(null);
     setMessageText('');
+    setEmailSender('');
+    setEmailSubject('');
+    setEmailBody('');
     setUrlText('');
     setSelection(null);
     releaseObjectUrl();
@@ -142,6 +161,12 @@ export function HomePage({ onScan }: HomePageProps) {
   };
 
   // --- Message ---
+  const handleMessageChannelChange = (next: MessageChannel) => {
+    if (next === messageChannel) return;
+    setMessageChannel(next);
+    setError(null);
+  };
+
   const handleCheckMessage = () => {
     const text = messageText.trim();
     if (!text) {
@@ -149,6 +174,40 @@ export function HomePage({ onScan }: HomePageProps) {
       return;
     }
     startScan(() => analyzeMessage(text), null);
+  };
+
+  const clearEmailFields = () => {
+    setEmailSender('');
+    setEmailSubject('');
+    setEmailBody('');
+    setError(null);
+  };
+
+  const handleCheckEmail = () => {
+    const sender = emailSender.trim();
+    const subject = emailSubject.trim();
+    const body = emailBody.trim();
+    if (!sender) {
+      setError('Please enter the sender email address.');
+      return;
+    }
+    const parsed = parseEmailSender(sender);
+    if (!parsed.ok) {
+      setError(parsed.error);
+      return;
+    }
+    if (!subject) {
+      setError('Please enter the email subject.');
+      return;
+    }
+    if (!body) {
+      setError('Please enter the email body.');
+      return;
+    }
+    startScan(() => analyzeEmail({ sender, subject, body }), null);
+    setEmailSender('');
+    setEmailSubject('');
+    setEmailBody('');
   };
 
   // --- Link ---
@@ -344,55 +403,178 @@ export function HomePage({ onScan }: HomePageProps) {
               {/* Message scanner */}
               {tool === 'message' && (
                 <div>
-                  <label htmlFor="message-input" className="block text-[15px] font-medium text-navy">
-                    Your message
-                  </label>
-                  <textarea
-                    id="message-input"
-                    rows={5}
-                    value={messageText}
-                    onChange={(event) => {
-                      setMessageText(event.target.value);
-                      if (error) setError(null);
-                    }}
-                    placeholder="Paste a suspicious message here..."
-                    className={`${inputClass} mt-2 min-h-[140px] resize-y leading-relaxed`}
-                  />
-                  <div className="mt-3">
-                    <p className="text-[13px] font-medium text-slate-500">Or try an example:</p>
-                    <div className="mt-2 flex flex-wrap gap-2">
-                      {MESSAGE_SAMPLES.map((sample) => (
-                        <button
-                          key={sample.id}
-                          type="button"
-                          onClick={() => {
-                            setMessageText(sample.text);
-                            setError(null);
-                          }}
-                          className={chipButtonClass}
-                        >
-                          {sample.label}
-                        </button>
-                      ))}
+                  <div
+                    className="flex flex-wrap items-center gap-2.5"
+                    role="group"
+                    aria-label="Choose message type"
+                  >
+                    <span className="text-[15px] font-medium text-navy">Message type</span>
+                    <div className="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1">
+                      {MESSAGE_CHANNEL_OPTIONS.map((option) => {
+                        const selected = messageChannel === option.id;
+                        return (
+                          <button
+                            key={option.id}
+                            type="button"
+                            aria-pressed={selected}
+                            onClick={() => handleMessageChannelChange(option.id)}
+                            className={`rounded-lg px-4 py-1.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 ${
+                              selected
+                                ? 'bg-white text-brand shadow-sm ring-1 ring-slate-200'
+                                : 'text-slate-600 hover:text-navy'
+                            }`}
+                          >
+                            {option.label}
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
-                  {errorAlert}
-                  <div className="mt-5 grid gap-3 sm:grid-cols-[1fr_auto]">
-                    <button type="button" onClick={handleCheckMessage} className={primaryButtonClass}>
-                      <ScanSearch className="h-4 w-4" />
-                      Check Message
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setMessageText('');
-                        setError(null);
-                      }}
-                      className={secondaryButtonClass}
-                    >
-                      Clear
-                    </button>
-                  </div>
+
+                  {messageChannel === 'email' ? (
+                    <div className="mt-5">
+                      <div>
+                        <label htmlFor="email-sender" className="block text-[15px] font-medium text-navy">
+                          Sender Email Address
+                        </label>
+                        <input
+                          id="email-sender"
+                          type="text"
+                          inputMode="email"
+                          autoComplete="off"
+                          autoCapitalize="none"
+                          spellCheck={false}
+                          value={emailSender}
+                          onChange={(event) => {
+                            setEmailSender(event.target.value);
+                            if (error) setError(null);
+                          }}
+                          placeholder="name@example.com"
+                          className={`${inputClass} mt-2`}
+                        />
+                      </div>
+                      <div className="mt-4">
+                        <label htmlFor="email-subject" className="block text-[15px] font-medium text-navy">
+                          Email Subject
+                        </label>
+                        <input
+                          id="email-subject"
+                          type="text"
+                          autoComplete="off"
+                          value={emailSubject}
+                          onChange={(event) => {
+                            setEmailSubject(event.target.value);
+                            if (error) setError(null);
+                          }}
+                          placeholder="What is the email about?"
+                          className={`${inputClass} mt-2`}
+                        />
+                      </div>
+                      <div className="mt-4">
+                        <label htmlFor="email-body" className="block text-[15px] font-medium text-navy">
+                          Email Body
+                        </label>
+                        <textarea
+                          id="email-body"
+                          rows={5}
+                          value={emailBody}
+                          onChange={(event) => {
+                            setEmailBody(event.target.value);
+                            if (error) setError(null);
+                          }}
+                          placeholder="Paste the email body here..."
+                          className={`${inputClass} mt-2 min-h-[140px] resize-y leading-relaxed`}
+                        />
+                      </div>
+                      <p className="mt-2 flex items-start gap-1.5 text-[13px] leading-relaxed text-slate-500">
+                        <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-safe" />
+                        We check the email in your browser. We never open links, download
+                        attachments, or save the email body.
+                      </p>
+                      <div className="mt-3">
+                        <p className="text-[13px] font-medium text-slate-500">Or try an example:</p>
+                        <div className="mt-2 flex flex-wrap gap-2">
+                          {EMAIL_SAMPLES.map((sample) => (
+                            <button
+                              key={sample.id}
+                              type="button"
+                              onClick={() => {
+                                setEmailSender(sample.sender);
+                                setEmailSubject(sample.subject);
+                                setEmailBody(sample.body);
+                                setError(null);
+                              }}
+                              className={chipButtonClass}
+                            >
+                              {sample.label}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                      {errorAlert}
+                      <div className="mt-5 grid gap-3 sm:grid-cols-[1fr_auto]">
+                        <button type="button" onClick={handleCheckEmail} className={primaryButtonClass}>
+                          <ScanSearch className="h-4 w-4" />
+                          Check Email
+                        </button>
+                        <button type="button" onClick={clearEmailFields} className={secondaryButtonClass}>
+                          Clear
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="mt-5">
+                      <label htmlFor="message-input" className="block text-[15px] font-medium text-navy">
+                        Your message
+                      </label>
+                      <textarea
+                        id="message-input"
+                        rows={5}
+                        value={messageText}
+                        onChange={(event) => {
+                          setMessageText(event.target.value);
+                          if (error) setError(null);
+                        }}
+                        placeholder="Paste a suspicious message here..."
+                        className={`${inputClass} mt-2 min-h-[140px] resize-y leading-relaxed`}
+                      />
+                      <div className="mt-3">
+                        <p className="text-[13px] font-medium text-slate-500">Or try an example:</p>
+                        <div className="mt-2 flex flex-wrap gap-2">
+                          {MESSAGE_SAMPLES.map((sample) => (
+                            <button
+                              key={sample.id}
+                              type="button"
+                              onClick={() => {
+                                setMessageText(sample.text);
+                                setError(null);
+                              }}
+                              className={chipButtonClass}
+                            >
+                              {sample.label}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                      {errorAlert}
+                      <div className="mt-5 grid gap-3 sm:grid-cols-[1fr_auto]">
+                        <button type="button" onClick={handleCheckMessage} className={primaryButtonClass}>
+                          <ScanSearch className="h-4 w-4" />
+                          Check Message
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setMessageText('');
+                            setError(null);
+                          }}
+                          className={secondaryButtonClass}
+                        >
+                          Clear
+                        </button>
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
 
