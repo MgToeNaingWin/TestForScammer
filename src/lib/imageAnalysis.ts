@@ -18,10 +18,27 @@ export interface ImageScanOutput {
 /** Bundled sample: analyze the pre-written OCR transcript with the shared message rules. */
 export function scanSampleImage(sample: ImageSample): ImageScanOutput {
   const ocrNote = 'သရုပ်ပြစာသား - ဤနမူနာပုံအတွက် အဖွဲ့မှ စာသားကို ကြိုတင်ရေးသားထားသည်။';
+  const reasons = analyzeMessageReasons(sample.ocrText);
+  if (sample.demoPreset === 'fake-receipt') {
+    reasons.push({
+      id: 'img-demo-fake-receipt',
+      label: 'Fake payment receipt',
+      labelMy: 'အတုအယောင် ငွေလွှဲပြေစာ',
+      detail:
+        'This sample receipt is marked as fake. Scammers edit the amount or details in a payment receipt screenshot to make you believe a transfer was made.',
+      detailMy:
+        'ဤနမူနာပြေစာကို အတုအယောင်ဟု သတ်မှတ်ထားသည်။ လိမ်လည်သူများသည် ငွေလွှဲပြီးဟု သင်ထင်စေရန် ပြေစာပုံပေါ်ရှိ ငွေပမာဏ သို့မဟုတ် အချက်အလက်များကို ပြင်ဆင်တတ်သည်။',
+      weight: 35,
+      advice:
+        'Do not hand over goods or services based on a receipt screenshot. Open your own KBZPay app or bank account to confirm the money actually arrived.',
+      adviceMy:
+        'ပြေစာပုံတစ်ခုတည်းကို ကြည့်ပြီး ပစ္စည်း သို့မဟုတ် ဝန်ဆောင်မှု မပေးအပ်ပါနှင့်။ ငွေအမှန်တကယ် ရောက်မရောက် သင့်ကိုယ်ပိုင် KBZPay app သို့မဟုတ် ဘဏ်အကောင့်ထဲတွင် ကိုယ်တိုင် စစ်ဆေးပါ။',
+    });
+  }
   const result = finalizeScan({
     type: 'image',
     input: sample.title,
-    reasons: analyzeMessageReasons(sample.ocrText),
+    reasons,
     meta: {
       ocrText: sample.ocrText,
       ocrNote,

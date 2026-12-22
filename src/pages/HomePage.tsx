@@ -41,23 +41,20 @@ import {
 
 const MAX_SIZE_BYTES = 8 * 1024 * 1024;
 
-const TOOL_OPTIONS: { id: ScanType; title: string; description: string; Icon: LucideIcon }[] = [
+const TOOL_OPTIONS: { id: ScanType; title: string; Icon: LucideIcon }[] = [
   {
     id: 'message',
     title: 'Message',
-    description: 'Check SMS and email messages.',
     Icon: MessageSquare,
   },
   {
     id: 'url',
     title: 'Link',
-    description: 'Check website links.',
     Icon: LinkIcon,
   },
   {
     id: 'image',
     title: 'Image',
-    description: 'Check ads and screenshots.',
     Icon: ImageIcon,
   },
 ];
@@ -340,18 +337,8 @@ export function HomePage({ onScan }: HomePageProps) {
 
   return (
     <div>
-      {/* Hero */}
-      <section className="text-center">
-        <h1 className="text-3xl font-bold tracking-tight text-navy sm:text-4xl">
-          Stay Safe from Online Scams
-        </h1>
-        <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
-          Check messages, links, and images for scam signs before you trust them.
-        </p>
-      </section>
-
       {/* Main scanner card */}
-      <section id="scanner" className={`${cardClass} mt-8 scroll-mt-24 p-5 sm:p-8`}>
+      <section id="scanner" className={`${cardClass} scroll-mt-24 p-5 sm:p-8`}>
         {result ? (
           <ScanResultCard
             result={result}
@@ -386,13 +373,8 @@ export function HomePage({ onScan }: HomePageProps) {
                     >
                       <option.Icon className="h-5 w-5" />
                     </span>
-                    <span className="min-w-0 sm:mt-3">
-                      <span className={`block text-[15px] font-semibold ${selected ? 'text-brand' : 'text-navy'}`}>
-                        {option.title}
-                      </span>
-                      <span className="mt-0.5 block text-sm leading-snug text-slate-500">
-                        {option.description}
-                      </span>
+                    <span className={`block text-[15px] font-semibold sm:mt-3 ${selected ? 'text-brand' : 'text-navy'}`}>
+                      {option.title}
                     </span>
                   </button>
                 );
@@ -434,9 +416,6 @@ export function HomePage({ onScan }: HomePageProps) {
                   {messageChannel === 'email' ? (
                     <div className="mt-5">
                       <div>
-                        <label htmlFor="email-sender" className="block text-[15px] font-medium text-navy">
-                          Sender Email Address
-                        </label>
                         <input
                           id="email-sender"
                           type="text"
@@ -444,13 +423,14 @@ export function HomePage({ onScan }: HomePageProps) {
                           autoComplete="off"
                           autoCapitalize="none"
                           spellCheck={false}
+                          aria-label="Sender Email Address"
                           value={emailSender}
                           onChange={(event) => {
                             setEmailSender(event.target.value);
                             if (error) setError(null);
                           }}
                           placeholder="name@example.com"
-                          className={`${inputClass} mt-2`}
+                          className={inputClass}
                         />
                       </div>
                       <div className="mt-4">
@@ -750,7 +730,11 @@ export function HomePage({ onScan }: HomePageProps) {
                                 : 'border-slate-200 hover:border-blue-300'
                             }`}
                           >
-                            <img src={sample.src} alt="" className="aspect-[4/3] w-full object-cover" />
+                            <img
+                              src={sample.src}
+                              alt=""
+                              className="aspect-[4/3] w-full bg-slate-50 object-contain"
+                            />
                             <span className="block px-2.5 py-2 text-xs font-medium leading-snug text-navy">
                               {sample.title}
                             </span>

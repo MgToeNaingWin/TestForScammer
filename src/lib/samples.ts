@@ -1,6 +1,6 @@
+import fakeKpay from '../assets/samples/fake-kpay.jpeg';
 import jobScamAd from '../assets/samples/job-scam-ad.png';
 import officeNotice from '../assets/samples/office-notice.png';
-import prizeScamAd from '../assets/samples/prize-scam-ad.png';
 
 export interface MessageSample {
   id: string;
@@ -30,6 +30,7 @@ export interface ImageSample {
   description: string;
   src: string;
   ocrText: string;
+  demoPreset?: 'fake-receipt';
 }
 
 export const MESSAGE_SAMPLES: MessageSample[] = [
@@ -121,11 +122,13 @@ export const IMAGE_SAMPLES: ImageSample[] = [
       'URGENT HIRING! WORK FROM HOME — EARN 50,000 MMK DAILY! No experience needed. Limited slots available. Contact us on Telegram: @fastjobs_mm',
   },
   {
-    id: 'prize-ad',
-    title: 'Fake prize popup',
-    description: 'Says you won 500,000 MMK and asks for your OTP.',
-    src: prizeScamAd,
-    ocrText: 'CONGRATULATIONS! You WON 500,000 MMK! Send your OTP code to claim your prize TODAY! Scan to claim.',
+    id: 'fake-kpay',
+    title: 'Fake KBZPay receipt',
+    description: 'Edited transfer receipt claiming 200,000 Ks was paid.',
+    src: fakeKpay,
+    ocrText:
+      'KBZ BANK E-Receipt. -200,000.00 Ks. 22/12/2026 17:44:10. 01004373070067735177. Transfer. U KYAW MIN LATT (******9662). -200,000.00 Ks. Thank you for using KBZPay!',
+    demoPreset: 'fake-receipt',
   },
   {
     id: 'office',

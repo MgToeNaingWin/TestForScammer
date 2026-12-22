@@ -48,12 +48,9 @@ const REAL_FEATURES = [
 ];
 
 const PROTOTYPE_FEATURES = [
-  'Reading text from images (OCR) is simulated. Example images use text written in advance. We do not read text from images you upload.',
-  'Image recognition is not built yet. No AI looks at what is inside an image.',
-  'Email checks use the sender, subject, and body text you enter. They never open email links, load remote content, download attachments, or call an external service.',
-  'We do not use a trained AI or machine-learning model. “AI” is part of the project name and goal.',
-  'Checks run on your device. The “အသံဖြင့် နားထောင်ရန်” buttons on scan results currently run a temporary 7-second visual demo only; they do not send text to a server or call any external voice service. There are no accounts.',
-  'ScamGuard’s speaking animation and 7-second timer are a demo simulation for the challenge and video-recording phase. They do not generate or play audio, and they do not call Azure, Gemini, Google Cloud, or any other external text-to-speech service. Real Gemini Text-to-Speech audio is planned to replace this simulation later; until then, every explanation remains available as text.',
+  'Image text reading (OCR) and image recognition are simulated. Example images use text written in advance; images you upload are not read. No AI looks at images.',
+  'Email checks only read the sender, subject, and body you enter. They never open links, load remote content, download attachments, or call an external service.',
+  'Everything runs on your device with simple rules — no trained AI, machine-learning model, server, or account. “AI” is part of the project name and goal.',
 ];
 
 const STEPS = [
@@ -160,12 +157,8 @@ export function AboutPage() {
           <div className="min-w-0">
             <h2 className="text-lg font-semibold text-navy">Meet ScamGuard</h2>
             <p className="mt-2 text-[15px] leading-relaxed text-slate-600">
-              ScamGuard is your friendly IT helper. On every result, ScamGuard explains the warning
-              signs and next steps in Myanmar. On scan results, the “အသံဖြင့် နားထောင်ရန်” buttons
-              currently run a temporary 7-second visual demo with a speaking
-              animation and a stop control. You can try it on each of those two sections on its
-              own. No audio is generated or played, and no external voice service is called during
-              this demo. Real Burmese voice audio is planned for the video-recording phase.
+              ScamGuard is your friendly IT helper. On every result, it explains the warning signs
+              and next steps in Myanmar.
             </p>
             <p className="mt-2 text-sm leading-relaxed text-slate-500">
               <span lang="my">
