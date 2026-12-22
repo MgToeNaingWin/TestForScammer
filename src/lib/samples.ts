@@ -1,0 +1,102 @@
+import jobScamAd from '../assets/samples/job-scam-ad.png';
+import officeNotice from '../assets/samples/office-notice.png';
+import prizeScamAd from '../assets/samples/prize-scam-ad.png';
+
+export interface MessageSample {
+  id: string;
+  label: string;
+  language: 'EN' | 'MM';
+  text: string;
+}
+
+export interface UrlSample {
+  id: string;
+  label: string;
+  url: string;
+}
+
+export interface ImageSample {
+  id: string;
+  title: string;
+  description: string;
+  src: string;
+  ocrText: string;
+}
+
+export const MESSAGE_SAMPLES: MessageSample[] = [
+  {
+    id: 'job',
+    label: 'Fake job offer',
+    language: 'EN',
+    text: 'Part-time job opportunity! Earn 25,000 MMK per day working from home. No experience needed. Limited slots — contact us on Telegram @easyjobs_mm to start immediately.',
+  },
+  {
+    id: 'investment',
+    label: 'Fake investment',
+    language: 'EN',
+    text: 'URGENT: Guaranteed 300% profit in 7 days! Invest in our crypto trading plan today. Double your money with zero risk. Send funds to KBZ Pay 09-771234567 now.',
+  },
+  {
+    id: 'otp',
+    label: 'Fake OTP message',
+    language: 'EN',
+    text: 'KBZ Bank: Your account will be suspended. Reply with the OTP sent to your phone immediately to verify your account.',
+  },
+  {
+    id: 'prize',
+    label: 'Prize scam',
+    language: 'EN',
+    text: 'Congratulations! You won 500,000 MMK. Send your OTP to claim your prize.',
+  },
+  {
+    id: 'prize-mm',
+    label: 'Prize scam (Burmese)',
+    language: 'MM',
+    text: 'ဂုဏ်ယူပါတယ်! ဆုကြေး ၅ သိန်း ရရှိပါပြီ။ ဆုကြေးကို ရယူရန် သင့် OTP ကုဒ်ကို ချက်ချင်း ပို့ပေးပါ။',
+  },
+  {
+    id: 'delivery',
+    label: 'Normal delivery notice',
+    language: 'EN',
+    text: 'Your parcel is ready for pickup at the post office. Please bring your ID during office hours.',
+  },
+  {
+    id: 'bank-otp',
+    label: 'Real bank OTP',
+    language: 'EN',
+    text: 'Your KBZ Pay OTP is 482913. Do not share it with anyone.',
+  },
+];
+
+export const URL_SAMPLES: UrlSample[] = [
+  { id: 'phishing', label: 'Fake bank link', url: 'https://kbz-secure-verify.top/login/account' },
+  { id: 'shortener', label: 'Short link', url: 'https://bit.ly/claim-prize-now' },
+  { id: 'http-login', label: 'Unsafe http link', url: 'http://192.168.1.7/login' },
+  { id: 'legit', label: 'Official bank website', url: 'https://www.kbzbank.com' },
+];
+
+export const IMAGE_SAMPLES: ImageSample[] = [
+  {
+    id: 'job-ad',
+    title: 'Fake job ad',
+    description: 'Says it pays 50,000 MMK a day to work from home.',
+    src: jobScamAd,
+    ocrText:
+      'URGENT HIRING! WORK FROM HOME — EARN 50,000 MMK DAILY! No experience needed. Limited slots available. Contact us on Telegram: @fastjobs_mm',
+  },
+  {
+    id: 'prize-ad',
+    title: 'Fake prize popup',
+    description: 'Says you won 500,000 MMK and asks for your OTP.',
+    src: prizeScamAd,
+    ocrText: 'CONGRATULATIONS! You WON 500,000 MMK! Send your OTP code to claim your prize TODAY! Scan to claim.',
+  },
+  {
+    id: 'office',
+    title: 'Office holiday notice',
+    description: 'A normal office holiday notice.',
+    src: officeNotice,
+    ocrText:
+      'OFFICE NOTICE. Our office will be closed on 25 December for the public holiday. We will reopen on 26 December at 9:00 AM. Thank you for your understanding.',
+  },
+];

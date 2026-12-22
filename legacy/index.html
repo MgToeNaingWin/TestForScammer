@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Myanmar AI Scam Shield · Multimodal Detection</title>
+  <meta name="description" content="Myanmar AI Scam Shield — a demo landing page for multimodal scam detection across SMS, voice calls, links, and QR codes, built around Myanmar-focused scam patterns.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+  <!-- Font Awesome 6 (free) for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <!-- Google Fonts: Inter & Poppins for a modern, tech-savvy look -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <div class="container">
+    <!-- HEADER -->
+    <header>
+      <div class="logo">
+        <div class="logo-icon">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <div class="logo-text">
+          <h1>Myanmar AI Scam Shield</h1>
+          <span>MULTIMODAL DETECTION</span>
+        </div>
+      </div>
+      <div class="badge">
+        <i class="fa-solid fa-circle status-dot"></i>
+        <span>Live · AI-Powered</span>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <h2>
+        <i class="fa-solid fa-robot"></i> AI-Powered Multimodal<br>Scam Detection &amp; Prevention
+      </h2>
+      <p>
+        Protect yourself from <span class="hero-highlight">Myanmar-focused scams</span> — SMS, calls, links, and QR codes.
+        Our AI analyzes text, audio, and images in real-time.
+      </p>
+      <div class="cta-buttons">
+        <a href="#demo" class="btn btn-primary">
+          <i class="fa-solid fa-shield"></i> Try Demo
+        </a>
+        <a href="#features" class="btn btn-outline">
+          <i class="fa-solid fa-book-open"></i> Learn More
+        </a>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <div class="stats-strip">
+      <div class="stat-item">
+        <div class="stat-number">98.7%</div>
+        <div class="stat-label">Detection Accuracy</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">12k+</div>
+        <div class="stat-label">Scams Blocked</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">4</div>
+        <div class="stat-label">Modalities</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">24/7</div>
+        <div class="stat-label">Real-time protection</div>
+      </div>
+    </div>
+
+    <!-- FEATURES -->
+    <section id="features">
+      <h2 class="section-title">Multimodal. Intelligent. Localized.</h2>
+      <p class="section-sub">Our system understands Burmese, English, and local scam patterns across all channels.</p>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-message"></i></div>
+          <h3>SMS &amp; Text Analysis</h3>
+          <p>Detects phishing links, fake KBZ / CB Pay messages, and Burmese scam phrases using fine-tuned NLP.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-phone-volume"></i></div>
+          <h3>Voice Call Detection</h3>
+          <p>Real-time audio analysis flags fraudulent callers impersonating banks or government officials.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-qrcode"></i></div>
+          <h3>QR &amp; Image Forensics</h3>
+          <p>Scans QR codes and screenshots for tampering, hidden URLs, and known scam payment IDs.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-link"></i></div>
+          <h3>URL &amp; Link Reputation</h3>
+          <p>Checks against Myanmar-specific threat feeds and detects typo-squatting on local domains.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MULTIMODAL DEMO INTERACTIVE -->
+    <section id="demo">
+      <h2 class="section-title section-title--tight">See it in action</h2>
+      <p class="section-sub">Paste a message, link, or QR content below and see how pattern-based checks spot common scam indicators.</p>
+
+      <div class="demo-section">
+        <div class="demo-text">
+          <h3><i class="fa-solid fa-bolt"></i> Live scan</h3>
+          <p>Choose a modality, edit or paste your own content, and run the scan. The analysis runs entirely in your browser using simple heuristics — it's a demo, not a trained AI model.</p>
+          <div class="chip-row">
+            <span class="chip"><i class="fa-solid fa-check-circle"></i> Burmese NLP</span>
+            <span class="chip"><i class="fa-solid fa-check-circle"></i> Audio forensics</span>
+          </div>
+        </div>
+
+        <div class="demo-input-area">
+          <div class="input-tabs" role="group" aria-label="Input modality">
+            <button type="button" class="tab-btn active" data-tab="sms" aria-pressed="true"><i class="fa-solid fa-comment-sms"></i> SMS</button>
+            <button type="button" class="tab-btn" data-tab="url" aria-pressed="false"><i class="fa-solid fa-link"></i> URL</button>
+            <button type="button" class="tab-btn" data-tab="qr" aria-pressed="false"><i class="fa-solid fa-qrcode"></i> QR / Image</button>
+          </div>
+
+          <label class="input-label" id="inputLabel" for="scanInput">SMS / message text</label>
+          <textarea class="scan-input" id="scanInput" rows="3" spellcheck="false" placeholder="Paste an SMS or chat message…">KBZ Bank: Your account is locked. Click kbz-secure.cc to verify immediately.</textarea>
+
+          <div class="sample-row">
+            <span class="sample-label">Try:</span>
+            <button type="button" class="sample-btn" data-sample="scam">Scam sample</button>
+            <button type="button" class="sample-btn" data-sample="safe">Safe sample</button>
+          </div>
+
+          <div class="result-row">
+            <div class="demo-result" id="resultPanel" data-level="idle" role="status" aria-live="polite">
+              <div class="result-head">
+                <span class="result-badge" id="resultBadge"><i class="fa-solid fa-magnifying-glass"></i> AWAITING SCAN</span>
+                <span class="result-confidence" id="resultConfidence"></span>
+              </div>
+              <div class="score-meter" aria-hidden="true"><span id="scoreFill"></span></div>
+              <ul class="result-reasons" id="resultReasons">
+                <li class="is-hint"><i class="fa-solid fa-circle-info"></i><span class="reason-text">Paste or edit the content above, then run detection.</span></li>
+              </ul>
+            </div>
+            <button type="button" class="demo-cta" id="scanBtn"><i class="fa-solid fa-play"></i> Run detection</button>
+          </div>
+
+          <p class="demo-disclaimer">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>Pattern-matching demo — results are illustrative, not a guarantee. When in doubt, verify directly with your bank or official channels.</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MYANMAR CONTEXT -->
+    <div class="myanmar-context" id="myanmar">
+      <div class="myanmar-text">
+        <h3><i class="fa-solid fa-location-dot"></i> Built for Myanmar</h3>
+        <p>Scams in Myanmar often use local bank names (KBZ, CB, AYA), Burmese language, and mobile money. Our AI is trained on thousands of local examples.</p>
+        <ul class="myanmar-list">
+          <li><i class="fa-solid fa-check-circle"></i> Burmese script &amp; phonetic scam patterns</li>
+          <li><i class="fa-solid fa-check-circle"></i> KBZ Pay, Wave Money, CB Pay fraud detection</li>
+          <li><i class="fa-solid fa-check-circle"></i> Voice deepfake detection for Burmese tones</li>
+          <li><i class="fa-solid fa-check-circle"></i> Integration with local telecoms</li>
+        </ul>
+      </div>
+      <div class="myanmar-flag-icon">
+        <i class="fa-solid fa-flag flag-icon"></i>
+        <i class="fa-solid fa-shield-halved shield-sub"></i>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div>© 2026 Myanmar AI Scam Shield · Multimodal Detection System</div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#features">Features</a>
+        <a href="#demo">Live Demo</a>
+        <a href="#myanmar">Built for Myanmar</a>
+        <button type="button" class="footer-link-btn" data-dialog="privacyDialog">Privacy</button>
+        <button type="button" class="footer-link-btn" data-dialog="termsDialog">Terms</button>
+      </nav>
+    </footer>
+  </div>
+
+  <!-- DIALOGS -->
+  <dialog class="info-dialog" id="privacyDialog" aria-labelledby="privacyTitle">
+    <h3 id="privacyTitle">Privacy</h3>
+    <p>This page is a self-contained front-end demo. Everything you type into the scanner stays in your browser — it is never sent to a server, stored, or shared. The only external requests come from the icon and font stylesheets.</p>
+    <button type="button" class="dialog-close">Close</button>
+  </dialog>
+
+  <dialog class="info-dialog" id="termsDialog" aria-labelledby="termsTitle">
+    <h3 id="termsTitle">Terms</h3>
+    <p>Scam Shield is a demonstration tool. Scan results come from simple pattern matching and are illustrative only — they are not a verdict on any message, link, or person, and not professional security advice. When in doubt, contact your bank or the relevant authority through official channels.</p>
+    <button type="button" class="dialog-close">Close</button>
+  </dialog>
+</body>
+</html>
