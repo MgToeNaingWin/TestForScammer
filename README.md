@@ -46,7 +46,7 @@ The server-side Gemini integration from an earlier phase remains in `server/tts.
 | `npm run build` | Type-check and build production assets to `dist/` |
 | `npm run preview` | Preview the production build |
 
-There is no lint or automated test script configured in this project.
+There is no lint or automated test script configured in this project
 
 ## Manual testing
 
